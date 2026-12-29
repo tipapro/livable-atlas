@@ -1,0 +1,37 @@
+@import './index.css';
+
+.document { margin: 0; background: var(--c-bg); color: var(--c-text); }
+.guide { max-width: 720px; margin: 0 auto; padding: 32px 24px 56px; font: 17px/1.65 var(--font); color: var(--c-text); }
+.guide nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; border-bottom: 1px solid var(--c-border); padding-bottom: 14px; font-size: 15px; font-weight: 600; }
+.guide h1 { font-size: clamp(30px, 6vw, 48px); line-height: 1.12; letter-spacing: -0.035em; }
+.guide h2 { scroll-margin-top: 20px; letter-spacing: -0.02em; margin-top: 36px; font-size: 24px; line-height: 1.3; }
+.guide li { margin: 8px 0; }
+.guide a { color: var(--c-accent-hover); text-underline-offset: 3px; }
+.guide a:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 4px; }
+.guide .eyebrow { display: flex; gap: 10px; align-items: center; color: var(--c-accent); font-size: 16px; font-weight: 650; }
+.guide .eyebrow + h1 { margin: 18px 0; color: var(--c-brand); }
+.guide .lead { margin: 0 0 24px; color: var(--c-text-muted); font-size: 20px; line-height: 1.5; }
+.guide strong { color: var(--c-brand); }
+.guide .contents a { text-decoration: none; }
+.guide .contents a:hover { text-decoration: underline; }
+.guide ol li { padding-left: 6px; }
+.guide ol li + li { border-top: 1px solid var(--c-border-soft); padding-top: 12px; margin-top: 12px; }
+.guide .eyebrow img { border-radius: 50%; }
+.guide ol { background: var(--surface); padding: 16px 20px 16px 44px; border-radius: var(--radius-l); }
+.guide ol li::marker { color: var(--c-accent); font-weight: 700; }
+.guide .cta { display: inline-block; padding: 12px 20px; border-radius: 8px; background: var(--c-accent-hover); color: var(--c-accent-text); }
+
+.guide .contents {
+  justify-content: flex-start;
+  gap: 8px 18px;
+  padding: 14px 0;
+  border-block: 1px solid var(--c-border);
+}
+.guide h2:target { color: var(--c-accent); }
+.guide .cta:hover { background: var(--c-accent); }
+@media (max-width: 480px) {
+  .guide { padding: 20px 18px 36px; font-size: 16px; }
+  .guide .lead { font-size: 18px; }
+  .guide h2 { font-size: 22px; }
+  .guide nav { margin-bottom: 20px; }
+}

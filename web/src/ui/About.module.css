@@ -1,0 +1,63 @@
+.dialog {
+  position: fixed;
+  inset: min(60px, 5vh) auto auto 50%; /* overrides the UA's centred modal dialog */
+  margin: 0;
+  border: 0;
+  color: inherit;
+  transform: translateX(-50%);
+  z-index: 30;
+  width: 560px;
+  max-width: calc(100% - 24px);
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 0 20px 20px;
+  border-radius: var(--radius-l);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-2);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.dialog::backdrop { background: var(--backdrop); }
+.dialog a { color: var(--c-accent-hover); text-underline-offset: 3px; }
+.head {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  padding: 12px 0;
+  font-size: 20px;
+  border-bottom: 1px solid var(--c-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dialog h3 {
+  margin: 18px 0 6px;
+  font-size: 17px;
+}
+
+.dialog p { margin: 6px 0 12px; }
+.dialog p a { display: inline-block; font-weight: 650; }
+.dialog li a { font-weight: 600; }
+.dialog li small:first-of-type { display: inline-block; margin-left: 6px; color: var(--c-accent); }
+
+.dialog ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dialog li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--c-border-soft);
+}
+
+.dialog small {
+  font-size: var(--fs-m);
+  display: block;
+  color: var(--c-text-muted);
+}

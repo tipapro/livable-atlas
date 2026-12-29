@@ -1,0 +1,120 @@
+.presets, .strength, .controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.presetLabel { display: flex; align-items: center; gap: 8px; font-size: var(--fs-m); font-weight: 650; }
+.presetLabel span { color: var(--c-accent); font-size: var(--fs-s); font-weight: 500; }
+.presetLabel button { margin-left: auto; padding: 0 2px; min-height: 28px; color: var(--c-accent); }
+.presetLabel svg { width: 15px; }
+.presets { margin: 4px 0 16px; }
+.presets select { flex: 1; min-width: 0; font-weight: 600; background: var(--surface); }
+.presets button { min-height: 36px; font-weight: 600; }
+.presets :global(.icon-btn) { color: var(--c-danger); }
+
+.dialog {
+  width: min(390px, 92vw);
+  box-sizing: border-box;
+  padding: 24px;
+  color: var(--c-text);
+  border: none;
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-2);
+  overflow-wrap: anywhere;
+}
+.dialog::backdrop { background: var(--backdrop); }
+.dialog label { display: block; margin: 16px 0 8px; font-weight: 600; }
+.dialog input { display: block; box-sizing: border-box; margin-top: 6px; width: 100%; font-size: 16px; }
+.dialog form > div { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.dialog button { padding: 10px 14px; font-weight: 600; }
+.remove, .remove:hover { background: var(--c-danger); border-color: var(--c-danger); color: var(--surface); }
+
+.title { margin: 0 0 5px; font-size: 20px; letter-spacing: -0.025em; }
+.desc { margin: 0; color: var(--c-text-muted); line-height: 1.45; }
+.warning { color: var(--c-danger); font-weight: 600; }
+.section { border-bottom: 1px solid var(--c-border-soft); }
+.group {
+  position: relative;
+  padding: 3px 40px 1px 46px;
+}
+.group h3 { margin: 0; }
+.group button {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  width: calc(100% + 86px);
+  margin-left: -46px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  font-weight: 620;
+  font-size: var(--fs-l);
+}
+.group button:hover, .group button[aria-expanded=true] { color: var(--c-accent); }
+.group button > svg { margin-left: auto; width: 18px; color: var(--c-text-muted); transition: transform var(--dur); }
+.group button span {
+  position: relative;
+  top: 13px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+}
+.climate { background: var(--climate-bg); color: var(--climate); }
+.geography { background: var(--geography-bg); color: var(--geography); }
+.hazards { background: var(--hazards-bg); color: var(--hazards); }
+.environment { background: var(--environment-bg); color: var(--environment); }
+.infrastructure { background: var(--infrastructure-bg); color: var(--infrastructure); }
+.country { background: var(--country-bg); color: var(--country); }
+.group input { display: block; width: 100%; }
+.group output, .controls output, .strength output {
+  min-width: 28px;
+  text-align: center;
+  font-weight: 650;
+  color: var(--c-accent);
+  font-variant-numeric: tabular-nums;
+}
+.group output { position: absolute; right: 0; bottom: 6px; background: var(--c-bg); border-radius: 6px; padding: 2px; }
+.penalty { margin-top: 16px; border-radius: 12px; padding: 10px 12px; background: var(--c-bg); }
+.strength { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; font-weight: 600; margin-bottom: 4px; }
+.strength input { grid-column: 1 / -1; width: 100%; }
+.strength output { grid-area: 1 / 2; }
+.penalty p { font-size: var(--fs-s); }
+.row { padding: 10px 0; border-top: 1px solid var(--c-border-soft); }
+.head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.name { font-weight: 600; line-height: 1.4; }
+.range, .noData { flex: none; max-width: 46%; text-align: right; color: var(--c-text-muted); font-size: var(--fs-s); }
+.controls input[type='range'] { flex: 1; min-width: 0; }
+.critical { display: flex; align-items: center; gap: 6px; cursor: pointer; min-height: 32px; }
+.details > strong { display: block; margin-top: 12px; }
+.numeric + .desc { margin-top: 5px; font-size: var(--fs-s); }
+.details { margin-top: 5px; border-radius: 10px; padding: 10px; background: var(--c-bg); }
+.field, .numeric, .ref {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) 7ch;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+.field input[type='range'] { width: 100%; min-width: 0; }
+.numeric { grid-template-columns: 1fr 88px; }
+.numeric input { min-width: 0; }
+.field output { text-align: right; }
+.ref { align-items: start; color: var(--c-danger); }
+.ref > span { padding-top: 8px; }
+.refTrack { position: relative; padding-top: 8px; border-top: 1px solid var(--c-text-muted); }
+
+/* The native thumb is 16px wide, so its centre travels from 8px to width-8px. */
+.tick {
+  position: absolute;
+  top: -4px;
+  left: calc(8px + (100% - 16px) * var(--pos));
+  width: 2px;
+  height: 8px;
+  margin-left: -1px;
+  background: var(--c-danger);
+}

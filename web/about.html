@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="%BASE_URL%favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" sizes="180x180" />
+    <link rel="stylesheet" href="/src/guide.css" />
+  </head>
+  <body class="document">
+    <main class="guide">
+      <nav aria-label="Navigation"><a href="./">Open the map</a><a href="./about-ru.html" lang="ru" hreflang="ru">По-русски</a></nav>
+      <p class="eyebrow"><img alt="" width="34" height="34" src="%BASE_URL%apple-touch-icon.png" />Livable Atlas · How it works</p>
+      <h1>Find places that fit your idea of a good life</h1>
+      <p class="lead">Livable Atlas is a free interactive world map for comparing places to live. It brings climate, environment, infrastructure and economic data into one adjustable score.</p>
+      <nav class="contents" aria-label="On this page"><a href="#factors">Factors</a> <a href="#score">Scoring</a> <a href="#use">Using the map</a> <a href="#sources">Sources</a> <a href="#limits">Limitations</a></nav>
+      <h2 id="factors">What does the map measure?</h2>
+      <p>Each land cell on a 0.25° grid, excluding Antarctica, is scored from 0 to 100 using 30 factors in six groups:</p>
+      <ul>
+        <li><strong>Climate:</strong> summer heat, winter comfort, humidity, sunshine, rain, wind and comfortable months.</li>
+        <li><strong>Country and region:</strong> regional GDP per capita, human development, homicide rate and price level.</li>
+        <li><strong>Infrastructure:</strong> travel time to cities, proximity to a large metropolitan area and airport, and population density.</li>
+        <li><strong>Natural hazards:</strong> cyclones, earthquakes, wildfires and floods.</li>
+        <li><strong>Environment:</strong> annual fine-particle air pollution (PM2.5).</li>
+        <li><strong>Geography:</strong> distance to water, elevation and terrain ruggedness.</li>
+      </ul>
+      <h2 id="score">How are livability scores calculated?</h2>
+      <p>The closer a score is to 100, the better a place matches your preferences. The California preset favours sunshine, mild winters, easy access to cities and a developed economy.</p>
+      <p>Each factor gets full marks within its preferred range. Beyond the range, its score falls to zero over the tolerance. For example, with preferred summer highs of 22–29 °C and a tolerance of 7 °C, a high of 32.5 °C scores 50 out of 100 for that factor.</p>
+      <p>The map takes weighted averages within groups, then across groups. Key factors outside their range also reduce the total. A weight of zero cancels the influence of a factor or group, including any key penalties. Missing values are skipped.</p>
+      <h2 id="use">How to use the map</h2>
+      <ol>
+        <li>Hover over land to preview the score, or search for a city or tap the map to open its card. “Lost” shows the points you would regain by making just that factor perfect. Losses do not add up.</li>
+        <li>Try Lisbon with the California preset. Nine months meet the comfort limits. Select a month to see the daytime high, night low and dew point. If a monthly map is open, it follows your selection.</li>
+        <li>In Settings, set each group’s weight from 0 to 5. Open a group and choose a factor to change its range. Choose “Save as…” to reuse these settings later.</li>
+        <li>Filter Cities by country and minimum population. The default minimum is 100,000 residents. With all countries selected, try “One city per country” to see more regions. Turn on “Current map area” to rank up to 20 cities as you move the map.</li>
+        <li>Select a factor on the card to map it. Select it again to return to the overall score. On a phone, tap the active tab again to reveal the layer and month controls.</li>
+        <li>Add up to three places from the ranking or their cards. In Compare, turn on “Different fits only” to hide ties. Select a name to revisit the point. You can remove a place from the table or its card.</li>
+      </ol>
+      <p>Contrast spreads out similar scores to reveal local differences. Turn it off to use a fixed 0–100 colour scale. The numerical scores stay the same.</p>
+      <h2 id="sources">Where does the data come from?</h2>
+      <p>Sources include TerraClimate, CRU CL 2.0, Natural Earth, ETOPO, GeoNames, GHSL, OurAirports, Nelson travel-time data, ACAG PM2.5, IBTrACS, GEM, GFED, JRC, UNDP, the World Bank and Kummu regional GDP data. Climate datasets include 1991–2020 and 1961–1990 normals; other layers have their own dates. The map's “About the data” dialog lists each source's period, retrieval date, citation and licence.</p>
+      <p>Read the <a href="https://github.com/tipapro/livable-atlas/blob/main/docs/DATA-SOURCES.md">data provenance and refresh notes</a>, or inspect the <a href="https://github.com/tipapro/livable-atlas">source code</a>.</p>
+      <h2 id="limits">What are the limitations?</h2>
+      <p>A 0.25° cell is roughly 28 km north to south; local neighbourhoods and microclimates can differ substantially. Near borders the country used for scoring a cell can differ from the city’s country. The card identifies both. Some indicators are national or regional averages, and missing data does not lower a score. Historical averages do not predict future climate or today's conditions. Visas, housing availability, taxes, personal circumstances and many other aspects of moving are outside the model.</p>
+      <p>The interface is available in English and Russian. Settings are stored locally in your browser. This is a non-commercial project; the underlying datasets retain their own licences, including GEM's CC BY-NC-SA.</p>
+      <p><a class="cta" href="./">Explore the livability map</a></p>
+    </main>
+  </body>
+</html>

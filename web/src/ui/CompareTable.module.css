@@ -1,0 +1,59 @@
+.table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+}
+
+.table th,
+.table td {
+  padding: 9px 3px;
+  font-size: var(--fs-s);
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--c-border-soft);
+}
+
+.table small {
+  display: block;
+  font-weight: normal;
+  color: var(--c-text-muted);
+}
+
+.best {
+  background: var(--c-success-bg);
+  color: var(--c-accent-hover);
+  font-weight: bold;
+}
+
+.help, .empty { line-height: 1.5; margin: 0 0 12px; color: var(--c-text-muted); }
+.locate {
+  padding: 0;
+  min-height: 30px;
+  border: none;
+  background: none;
+  color: var(--c-accent);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-align: center;
+  font-size: inherit;
+  width: 100%;
+}
+.table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--c-bg);
+  padding-block: 4px;
+}
+.table th:first-child { width: 32%; }
+.table tbody th { font-weight: 500; }
+.table tr > :not(:first-child) { text-align: center; }
+.table tbody tr:first-child > * { font-size: var(--fs-l); font-weight: 700; }
+.table tr:hover { background: var(--c-bg); }
+
+.filter { display: flex; align-items: center; gap: 8px; min-height: 36px; margin-bottom: 8px; cursor: pointer; }
+.empty button { padding: 9px 16px; }
+.title { color: var(--c-text); margin: 0 0 4px; font-size: 19px; }

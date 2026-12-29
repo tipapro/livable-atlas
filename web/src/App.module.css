@@ -1,0 +1,290 @@
+.app {
+  /* Left edge of the map area beside the panel. */
+  --side-width: var(--panel-w);
+  --left: calc(2 * var(--space-3) + var(--side-width));
+  position: relative;
+  height: 100%;
+}
+
+.railed {
+  --side-width: var(--rail-w);
+}
+
+.app .map { /* MapLibre's CSS can arrive later with the lazy map chunk. */
+  position: absolute;
+  inset: 0;
+}
+
+.status {
+  position: absolute;
+  top: 60px; /* below the top bar */
+  left: var(--left);
+  right: var(--space-3);
+  width: fit-content;
+  min-width: 160px;
+  max-width: calc(100% - var(--left) - var(--space-3)); /* the map area */
+  box-sizing: border-box;
+  margin: 0 auto;
+  z-index: 14; /* below search and the mobile sheet */
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  overflow-wrap: anywhere;
+  font-size: var(--fs-l);
+}
+
+/* The desktop point card is open at the right: stop the status before it. */
+.beside {
+  right: calc(var(--card-w) + 2 * var(--space-3));
+  max-width: calc(100% - var(--left) - var(--card-w) - 2 * var(--space-3));
+}
+
+.loadingCard,
+.mapChip {
+  position: absolute;
+  z-index: 40;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  overflow-wrap: anywhere;
+  font-size: var(--fs-l);
+}
+
+.loadingCard {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 200px;
+  padding: 18px;
+  font-weight: 600;
+}
+
+.loadingCard progress { width: 100%; }
+
+.mapChip {
+  bottom: 104px; /* above the dock */
+  left: var(--left);
+  right: var(--space-3);
+  width: fit-content;
+  margin: 0 auto;
+  white-space: nowrap;
+}
+
+.spinner {
+  position: absolute;
+  z-index: 5;
+  bottom: var(--space-3); /* bottom-left of the map area: the attribution is bottom-right, the dock above */
+  left: var(--left);
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border: 2px solid var(--c-text-muted);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--fs-s);
+  white-space: nowrap;
+}
+
+.scale {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 190px;
+}
+
+.ramp {
+  height: 10px;
+  border-radius: 4px;
+}
+
+.labels {
+  position: relative;
+  height: 1.25em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+}
+.labels span { position: absolute; transform: translateX(-50%); }
+.labels span:first-child { transform: none; }
+.labels span:last-child { transform: translateX(-100%); }
+
+.contrast {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  cursor: pointer;
+}
+
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  text-align: center;
+}
+
+/* Leave room for MapLibre attribution. */
+.dock {
+  position: absolute;
+  bottom: 40px;
+  left: var(--left);
+  right: var(--space-3);
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap; /* the legend drops below the mode select when the map area is narrow */
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  width: fit-content;
+  max-width: calc(100% - var(--left) - var(--space-3));
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 9px 14px;
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  font-size: var(--fs-m);
+}
+
+/* Mobile: the bottom sheet takes the panel's place; the dock and the attribution sit 8px above its peek height. */
+@media (max-width: 767px) {
+  .app,
+  .railed {
+    --left: var(--space-3);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding-top: 60px;
+  }
+
+  .dock {
+    bottom: calc(var(--sheet-peek) + 8px);
+    right: 44px;
+    width: auto;
+    max-width: 430px; /* room for the compact attribution button */
+  }
+
+  .app :global(.maplibregl-ctrl-bottom-right) {
+    bottom: calc(var(--sheet-peek) - 2px); /* + 8px gap - the control's own 10px margin */
+  }
+
+  [data-height='half'] ~ .map :global(.maplibregl-ctrl-bottom-right) { bottom: 50%; }
+  [data-height='half'] ~ .status {
+    right: 60px;
+    max-width: calc(100% - 72px);
+    max-height: calc(50% - 64px);
+    overflow: auto;
+  }
+  [data-height='full'] ~ .status {
+    position: static;
+    flex: none;
+    max-height: 28%;
+    overflow: auto;
+    margin: 6px auto;
+  }
+
+  .mapChip,
+  .spinner {
+    top: 60px; /* below the top bar: the bottom belongs to the sheet and the dock */
+    bottom: auto;
+  }
+}
+
+.mobileBrand { display: none; }
+
+.navigation {
+  position: absolute;
+  z-index: 8;
+  top: 68px;
+  right: var(--space-3);
+  display: grid;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+.navigation button {
+  width: 40px;
+  height: 40px;
+  border-radius: 0;
+  border: none;
+  background: transparent;
+  font-size: 23px;
+}
+.navigation button:first-child { border-radius: 12px 12px 0 0; }
+.navigation button:last-child { border-radius: 0 0 12px 12px; }
+.navigation button:hover { background: var(--c-hover); }
+.navigation button + button { border-top: 1px solid var(--c-border-soft); }
+.map { background: var(--c-water); }
+@media (min-width: 1024px) {
+  .dock { flex-wrap: nowrap; }
+}
+@media (min-width: 768px) {
+  .railed .dock { flex-wrap: nowrap; }
+  .shifted { right: calc(var(--card-w) + 2 * var(--space-3)); }
+}
+@media (max-width: 767px) {
+  [data-height='full'] ~ :is(.map, .navigation, .spinner, .mapChip, .preview) { visibility: hidden; }
+  [data-height]:not([data-height='peek']) ~ .dock { display: none; }
+  .mobileBrand { display: flex; align-items: center; gap: 6px; width: 100%; margin: 0; font-size: 16px; color: var(--c-brand); letter-spacing: -0.03em; }
+  .mobileBrand img { border-radius: 50%; }
+  .legend { width: 100%; gap: 10px; }
+  .contrast { min-height: 36px; }
+  .scale { flex: 1; width: auto; }
+}
+
+@media (max-width: 767px) and (max-height: 480px) {
+  .mobileBrand { display: none; }
+  .dock { padding: 5px 10px; gap: 2px; }
+  [data-height='half'] ~ .navigation { display: flex; }
+  [data-height='half'] ~ .navigation button { border-radius: 10px; border: none; }
+  [data-height='half'] ~ .status { right: 144px; max-width: calc(100% - 156px); }
+  .status { align-items: flex-start; }
+  .status button { position: sticky; top: 0; }
+}
+
+.preview {
+  position: absolute;
+  z-index: 6;
+  pointer-events: none;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: var(--radius-s);
+  background: var(--c-text);
+  color: var(--surface);
+  box-shadow: var(--shadow-1);
+  font-size: var(--fs-s);
+  font-variant-numeric: tabular-nums;
+}
+.preview strong { font-size: 16px; }
